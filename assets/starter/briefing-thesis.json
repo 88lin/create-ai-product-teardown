@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "draft",
+  "audience": "product and design review",
+  "oneSentenceThesis": "",
+  "overallEvaluation": {
+    "statement": "",
+    "strength": { "statement": "", "evidenceIds": [] },
+    "shortcoming": { "statement": "", "evidenceIds": [] }
+  },
+  "threeTakeaways": [
+    { "role": "core-advantage", "statement": "", "evidenceIds": [] },
+    { "role": "borrow-decision", "statement": "", "evidenceIds": [] },
+    { "role": "cognitive-upgrade", "statement": "", "evidenceIds": [] }
+  ],
+  "mostLearnableDecision": { "statement": "", "evidenceIds": [] },
+  "transferableMethods": [
+    { "method": "", "reuseCondition": "", "evidenceIds": [] }
+  ],
+  "borrowNow": [
+    { "move": "", "reason": "", "evidenceIds": [] }
+  ],
+  "referenceOnly": [
+    { "idea": "", "boundary": "", "evidenceIds": [] }
+  ],
+  "rejectedDirections": [],
+  "unresolvedQuestions": []
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "draft",
+  "generatedAt": null,
+  "mustFixCount": 1,
+  "geometryReport": null,
+  "cards": [],
+  "gallery": {
+    "verdict": "must-fix",
+    "findings": [
+      {
+        "severity": "must-fix",
+        "location": "gallery",
+        "problem": "Complete the post-render gallery critique.",
+        "consequence": "The report has not been visually approved.",
+        "edit": "Inspect the full gallery and replace this placeholder."
+      }
+    ]
+  }
+}

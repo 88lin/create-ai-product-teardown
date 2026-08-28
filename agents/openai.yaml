@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 产品拆解工作室"
+  short_description: "将真实截图与全网研究组织成问题驱动的产品拆解与界面走查"
+  default_prompt: "Use $create-ai-product-teardown to turn my product screenshots, observations, and research questions into a concise Markdown teardown, a question-led interface walkthrough, and a polished visual card series."

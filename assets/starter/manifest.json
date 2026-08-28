@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "viewport": { "width": 1440, "height": 1600 },
+  "screenshotSelector": "img[data-source-shot]",
+  "boundsSelector": "[data-check-bounds]",
+  "cardSelector": "[data-export-card]",
+  "filenameAttribute": "data-filename",
+  "seriesPlan": "series-plan.json",
+  "briefingThesis": "briefing-thesis.json",
+  "visualCritique": "visual-critique.json",
+  "galleryData": "gallery-data.js"
+}

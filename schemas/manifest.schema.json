@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/create-ai-product-teardown/manifest.schema.json",
+  "title": "AI product teardown render manifest",
+  "type": "object",
+  "required": ["cardSelector", "filenameAttribute", "screenshotSelector", "boundsSelector", "seriesPlan", "briefingThesis", "viewport"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "cardSelector": { "type": "string", "minLength": 1 },
+    "filenameAttribute": { "type": "string", "minLength": 1 },
+    "screenshotSelector": { "type": "string", "minLength": 1 },
+    "boundsSelector": { "type": "string", "minLength": 1 },
+    "seriesPlan": { "type": "string", "minLength": 1 },
+    "briefingThesis": { "type": "string", "minLength": 1 },
+    "visualCritique": { "type": "string", "minLength": 1 },
+    "galleryData": { "type": "string", "minLength": 1 },
+    "viewport": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": { "width": { "type": "integer", "minimum": 800 }, "height": { "type": "integer", "minimum": 600 } }
+    },
+    "cards": { "type": "array" },
+    "cardSelectorOverride": { "type": "string" }
+  }
+}

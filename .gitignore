@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Project teardown outputs
+output/
+exports/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

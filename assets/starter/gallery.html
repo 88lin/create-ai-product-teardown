@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Product Teardown Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { --page-bg: #eceeec; --surface: rgba(255,255,255,.55); --ink: #1b1e1c; --muted: #68706b; --accent: #3c6653; --accent-soft: #e4eee9; --line: rgba(27,30,28,.12); }
+    body { margin: 0; padding: 28px; background: var(--page-bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    header, main { max-width: 1640px; margin-inline: auto; }
+    header { margin-bottom: 30px; }
+    h1 { margin: 0 0 10px; font-size: 38px; }
+    header p { margin: 0; color: #68706b; font-size: 18px; }
+    .pinned-conclusion { margin-bottom: 42px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .summary-grid { display: grid; grid-template-columns: minmax(350px, .82fr) minmax(0, 1.18fr); }
+    .summary-verdict { padding: 25px 28px; border-right: 1px solid rgba(27,30,28,.12); }
+    .summary-verdict > b { display: block; margin-bottom: 10px; color: var(--accent); font-size: 10px; letter-spacing: 1.25px; }
+    .summary-verdict h2 { max-width: 520px; margin: 0 0 12px; font-family: Georgia, "Songti SC", serif; font-size: 29px; line-height: 1.35; }
+    .summary-verdict > p { margin: 0; color: #59615c; font-size: 13px; line-height: 1.65; }
+    .summary-balance { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 17px; padding-top: 15px; border-top: 1px solid rgba(27,30,28,.12); }
+    .summary-balance span { color: #59615c; font-size: 11px; line-height: 1.5; }
+    .summary-report { display: grid; grid-template-columns: 1fr 1fr; }
+    .summary-section { padding: 25px 23px 21px; }
+    .summary-section + .summary-section { border-left: 1px solid rgba(27,30,28,.12); }
+    .summary-section h3 { margin: 0 0 13px; color: var(--accent); font-size: 14px; }
+    .summary-section ul { margin: 0; padding-left: 18px; }
+    .summary-section li { margin-bottom: 9px; color: #4f5752; font-size: 12px; line-height: 1.55; }
+    .summary-insight { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; padding: 16px 28px; color: #fff; background: var(--accent); }
+    .summary-insight b { font-size: 12px; }
+    .summary-insight p { margin: 0; font-family: Georgia, "Songti SC", serif; font-size: 14px; line-height: 1.58; font-weight: 700; }
+    section { margin-bottom: 48px; }
+    .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .section-index { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--accent); font-size: 14px; font-weight: 850; }
+    h2 { margin: 0; font-size: 24px; }
+    .section-head p { margin: 0 0 0 auto; color: #68706b; font-size: 14px; }
+    .chapter-layout { display: grid; gap: 34px; align-items: start; }
+    .chapter-layout[data-layout="intro-split"] { grid-template-columns: minmax(360px, 430px) minmax(0, 1fr); }
+    .chapter-layout[data-layout="highlight-split"] { grid-template-columns: minmax(0, 1.72fr) minmax(390px, .88fr); }
+    .chapter-layout[data-layout="method-split"] { grid-template-columns: minmax(0, 1.55fr) minmax(390px, .9fr); }
+    .chapter-layout[data-layout="question-walkthrough"] { display: block; }
+    .evidence-grid { display: grid; gap: 16px; align-items: start; }
+    .intro-split .evidence-grid { grid-template-columns: 1fr; }
+    .highlight-split .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .method-split .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .generic-split { grid-template-columns: minmax(0, 1.55fr) minmax(360px, .85fr); }
+    .generic-split .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .review-item { min-width: 0; }
+    .chapter-interpretation { padding: 10px 0 10px 26px; border-left: 3px solid var(--accent); }
+    .chapter-interpretation .eyebrow { margin: 0 0 18px; color: var(--accent); font-size: 11px; font-weight: 850; letter-spacing: 2px; }
+    .chapter-interpretation h3 { margin: 0 0 20px; font-family: Georgia, "Songti SC", serif; font-size: 30px; line-height: 1.35; }
+    .chapter-interpretation > p { margin: 0 0 14px; color: #59615c; font-size: 15px; line-height: 1.75; }
+    .interpretation-list { margin-top: 22px; border-top: 1px solid rgba(27,30,28,.12); }
+    .interpretation-item { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(27,30,28,.12); }
+    .interpretation-index { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 850; }
+    .interpretation-item h4 { margin: 1px 0 7px; font-size: 15px; }
+    .interpretation-item p { margin: 0 0 6px; color: #59615c; font-size: 13px; line-height: 1.58; }
+    .interpretation-item p:last-child { margin-bottom: 0; }
+    .interpretation-item strong { color: #1b1e1c; }
+    .chapter-closing { margin-top: 20px !important; padding-top: 18px; border-top: 1px solid rgba(27,30,28,.12); color: #1b1e1c !important; font-family: Georgia, "Songti SC", serif; font-weight: 700; }
+    .walkthrough-chapter-lead { max-width: 760px; margin-bottom: 34px; }
+    .walkthrough-chapter-lead .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 11px; font-weight: 850; letter-spacing: 1.6px; }
+    .walkthrough-chapter-lead h3 { margin: 0 0 12px; font-family: Georgia, "Songti SC", serif; font-size: 30px; line-height: 1.35; }
+    .walkthrough-chapter-lead p { margin: 0 0 9px; color: #59615c; font-size: 15px; line-height: 1.72; }
+    .walkthrough-question { display: grid; grid-template-columns: minmax(280px, .7fr) minmax(0, 1.55fr); gap: 48px; padding: 34px 0 54px; border-top: 1px solid var(--line); }
+    .walkthrough-summary { position: sticky; top: 24px; align-self: start; padding-left: 22px; border-left: 3px solid var(--accent); }
+    .walkthrough-question-no { display: block; margin-bottom: 12px; color: var(--accent); font-size: 11px; font-weight: 850; }
+    .walkthrough-summary h4 { margin: 0 0 16px; font-family: Georgia, "Songti SC", serif; font-size: 27px; line-height: 1.38; }
+    .walkthrough-answer { margin: 0 0 22px; color: var(--ink); font-size: 16px; line-height: 1.7; font-weight: 700; }
+    .walkthrough-finding { padding: 14px 0; border-top: 1px solid var(--line); }
+    .walkthrough-finding b { display: block; margin-bottom: 6px; color: var(--accent); font-size: 11px; }
+    .walkthrough-finding p { margin: 0; color: #59615c; font-size: 13px; line-height: 1.65; }
+    .walkthrough-step { padding: 0 0 30px; }
+    .walkthrough-step + .walkthrough-step { padding-top: 30px; border-top: 1px solid var(--line); }
+    .walkthrough-step-head { display: grid; grid-template-columns: 38px 1fr; gap: 12px; margin-bottom: 15px; }
+    .walkthrough-step-no { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: var(--accent-soft); font-size: 11px; font-weight: 850; }
+    .walkthrough-step h5 { margin: 0 0 5px; font-size: 17px; line-height: 1.45; }
+    .walkthrough-step-head p { margin: 0; color: #59615c; font-size: 14px; line-height: 1.65; }
+    .walkthrough-step .image-link, .walkthrough-step img { border-radius: 8px; }
+    .walkthrough-relationship { display: inline-block; margin-top: 9px; color: var(--accent); font-size: 11px; font-weight: 750; }
+    body[data-gallery-mode="review"] .chapter-layout { display: block; }
+    body[data-gallery-mode="review"] .evidence-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+    body[data-gallery-mode="review"] .chapter-interpretation { display: none; }
+    body[data-gallery-mode="review"] .review-item[data-span="wide"] { grid-column: span 2; }
+    .cover-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
+    .cover-zone-head { display: flex; align-items: baseline; gap: 9px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(27,30,28,.12); }
+    .cover-zone-head span { color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: 1.3px; }
+    .cover-zone-head strong { color: #68706b; font-size: 12px; }
+    .cover-verticals { display: grid; grid-template-columns: minmax(180px, 1.35fr) repeat(3, minmax(140px, 1fr)); gap: 16px; align-items: start; }
+    .cover-notion { padding-left: 28px; border-left: 1px solid rgba(27,30,28,.12); }
+    figure { margin: 0; }
+    .image-link { display: block; border-radius: 14px; cursor: zoom-in; }
+    img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 12px 28px rgba(20, 28, 23, .1); transition: transform .18s ease, box-shadow .18s ease; }
+    .image-link:hover img { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(20, 28, 23, .15); }
+    figcaption { padding: 9px 3px 0; color: #5d655f; font-size: 14px; font-weight: 650; }
+    .review-note { padding: 8px 10px 8px 22px; border-left: 3px solid var(--accent); }
+    .review-note b { display: block; margin-bottom: 15px; color: var(--accent); font-family: Georgia, "Songti SC", serif; font-size: 22px; letter-spacing: -.02em; }
+    .review-note p { margin: 0 0 12px; color: #4f5752; font-size: 16px; line-height: 1.6; }
+    .review-note p:last-child { margin-bottom: 0; }
+    @media (max-width: 1500px) { .chapter-layout[data-layout="highlight-split"], .chapter-layout[data-layout="method-split"], .generic-split { grid-template-columns: minmax(0, 1.5fr) minmax(340px, .9fr); } body[data-gallery-mode="review"] .evidence-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 1200px) { .chapter-layout, .chapter-layout[data-layout="intro-split"], .chapter-layout[data-layout="highlight-split"], .chapter-layout[data-layout="method-split"], .generic-split { grid-template-columns: 1fr; } .walkthrough-question { grid-template-columns: minmax(250px, .65fr) minmax(0, 1.35fr); gap: 32px; } .chapter-interpretation { max-width: 820px; } body[data-gallery-mode="review"] .evidence-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 1050px) { .summary-grid { grid-template-columns: 1fr; } .summary-verdict { border-right: 0; border-bottom: 1px solid rgba(27,30,28,.12); } .cover-board { grid-template-columns: 1fr; max-width: 820px; } .cover-notion { max-width: 430px; padding: 22px 0 0; border-top: 1px solid rgba(27,30,28,.12); border-left: 0; } }
+    @media (max-width: 850px) { .walkthrough-question { grid-template-columns: 1fr; gap: 26px; } .walkthrough-summary { position: static; } .highlight-split .evidence-grid, .method-split .evidence-grid, .generic-split .evidence-grid, body[data-gallery-mode="review"] .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { body { padding: 20px; } .summary-report, .summary-balance, .summary-insight { grid-template-columns: 1fr; } .summary-section + .summary-section { border-top: 1px solid rgba(27,30,28,.12); border-left: 0; } .summary-insight { gap: 8px; } .walkthrough-question { padding: 26px 0 40px; } .walkthrough-summary { padding-left: 16px; } .walkthrough-summary h4 { font-size: 23px; } .walkthrough-step-head { grid-template-columns: 32px 1fr; gap: 10px; } .highlight-split .evidence-grid, .method-split .evidence-grid, .generic-split .evidence-grid, body[data-gallery-mode="review"] .evidence-grid { grid-template-columns: 1fr; } .cover-verticals { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cover-verticals .review-item[data-primary="true"] { grid-column: 1 / -1; max-width: 310px; } .section-head p { display: none; } .chapter-interpretation { padding-left: 18px; } }
+  </style>
+</head>
+<body>
+  <header><h1>PRODUCT · 产品拆解</h1><p>产品介绍 → 核心亮点 → AI 产品方法论 → 封面候选</p></header>
+  <section class="pinned-conclusion"><div class="summary-grid"><div class="summary-verdict"><b>✨ 整体评价</b><h2>从 briefing-thesis.json 写入一句正式总论</h2><p>用一句话说清产品是什么、差异化在哪，不写海报口号。</p><div class="summary-balance"><span><strong>优势：</strong>最成立的产品机制。</span><span><strong>短板：</strong>最影响产品承诺的依赖或问题。</span></div></div><div class="summary-report"><section class="summary-section"><h3>一、核心优势</h3><ul><li><strong>判断标签：</strong>产品机制与意义。</li><li><strong>判断标签：</strong>产品机制与意义。</li></ul></section><section class="summary-section"><h3>二、我们可借鉴</h3><ul><li><strong>可立即借鉴：</strong>低依赖、可进入近期验证的动作。</li><li><strong>有条件借鉴：</strong>说明数据、成本或运营前提。</li></ul></section></div></div><div class="summary-insight"><b>💡 三、关键认知提升</b><p>写一句在忘记界面之后，听众仍应记住的产品判断。</p></div></section>
+  <main id="gallery"></main>
+  <script src="gallery-data.js"></script>
+  <script>
+    const groups = window.GALLERY_GROUPS ?? [];
+    const presentation = window.GALLERY_PRESENTATION ?? { mode: "review", chapters: {} };
+    const requestedMode = new URLSearchParams(location.search).get("mode");
+    const mode = requestedMode === "review" ? "review" : presentation.mode ?? "publish";
+    document.body.dataset.galleryMode = mode;
+    const normalized = (item) => Array.isArray(item) ? { src: item[0], label: item[1], span: "normal" } : item;
+    const renderItem = (item, index, itemIndex) => {
+      const value = normalized(item);
+      const note = Array.isArray(value.note) && value.note.length
+        ? `<aside class="review-note"><b>${value.noteTitle ?? "补充说明"}</b>${value.note.map((text) => `<p>${text}</p>`).join("")}</aside>`
+        : "";
+      return `<div class="review-item" data-span="${value.span ?? "normal"}" data-has-note="${Boolean(note)}" data-primary="${index === "00" && itemIndex === 0}"><figure><a class="image-link" href="images/${value.src}" target="_blank" rel="noopener"><img loading="lazy" src="images/${value.src}" alt="${value.label}" /></a><figcaption>${value.label}</figcaption></figure>${note}</div>`;
+    };
+    const renderInterpretation = (chapter = {}) => {
+      const summary = Array.isArray(chapter.summary) ? chapter.summary : [];
+      const items = Array.isArray(chapter.items) ? chapter.items : [];
+      const details = items.map((item, index) => {
+        const content = chapter.layout === "method-split"
+          ? `<p><strong>设计问题：</strong>${item.problem ?? ""}</p><p><strong>迁移机制：</strong>${item.mechanism ?? ""}</p><p><strong>复用条件：</strong>${item.reuseCondition ?? ""}</p>`
+          : `<p><strong>是什么：</strong>${item.what ?? ""}</p><p><strong>为什么：</strong>${item.why ?? ""}</p>`;
+        return `<article class="interpretation-item"><span class="interpretation-index">${String(index + 1).padStart(2, "0")}</span><div><h4>${item.title ?? "产品判断"}</h4>${content}</div></article>`;
+      }).join("");
+      return `<aside class="chapter-interpretation"><p class="eyebrow">${chapter.eyebrow ?? "PRODUCT TEARDOWN"}</p><h3>${chapter.headline ?? "这一章的产品判断"}</h3>${summary.map((text) => `<p>${text}</p>`).join("")}<div class="interpretation-list">${details}</div>${chapter.closing ? `<p class="chapter-closing">${chapter.closing}</p>` : ""}</aside>`;
+    };
+    const renderWalkthrough = (chapter = {}) => {
+      const summary = Array.isArray(chapter.summary) ? chapter.summary : [];
+      const questions = Array.isArray(chapter.items) ? chapter.items : [];
+      const relationshipLabels = { entry: "入口", context: "Context 组装", assignment: "任务分工", "state-change": "状态变化", execution: "执行", feedback: "反馈", result: "结果", boundary: "能力边界" };
+      const lead = `<div class="walkthrough-chapter-lead"><p class="eyebrow">${chapter.eyebrow ?? "PRODUCT QUESTIONS"}</p><h3>${chapter.headline ?? "沿真实界面理解产品机制"}</h3>${summary.map((text) => `<p>${text}</p>`).join("")}</div>`;
+      const content = questions.map((item, questionIndex) => {
+        const findings = [
+          ["机制", item.mechanism],
+          ["当前边界", item.boundary],
+          ["可迁移启发", item.transfer],
+        ].filter(([, value]) => typeof value === "string" && value.trim()).map(([label, value]) => `<div class="walkthrough-finding"><b>${label}</b><p>${value}</p></div>`).join("");
+        const steps = (Array.isArray(item.steps) ? item.steps : []).map((step, stepIndex) => `<article class="walkthrough-step" data-walkthrough-step data-relationship="${step.relationship ?? "unspecified"}"><div class="walkthrough-step-head"><span class="walkthrough-step-no">${step.no ?? String(stepIndex + 1).padStart(2, "0")}</span><div><h5>${step.title ?? "界面步骤"}</h5><p>${step.description ?? ""}</p>${step.relationship ? `<span class="walkthrough-relationship">${relationshipLabels[step.relationship] ?? step.relationship}</span>` : ""}</div></div><figure><a class="image-link" href="${step.image}" target="_blank" rel="noopener"><img data-walkthrough-image loading="lazy" src="${step.image}" alt="${step.alt ?? step.title ?? "产品界面"}" /></a></figure></article>`).join("");
+        return `<article class="walkthrough-question"><aside class="walkthrough-summary"><span class="walkthrough-question-no">${item.questionNo ?? `Q${questionIndex + 1}`}</span><h4>${item.title ?? "产品问题"}</h4><p class="walkthrough-answer">${item.answer ?? ""}</p>${findings}</aside><div class="walkthrough-steps">${steps}</div></article>`;
+      }).join("");
+      return `${lead}${content}${chapter.closing ? `<p class="chapter-closing">${chapter.closing}</p>` : ""}`;
+    };
+    const renderCover = (images) => {
+      const verticals = images.filter((item) => normalized(item).layout !== "notion-banner");
+      const notion = images.find((item) => normalized(item).layout === "notion-banner");
+      const leadId = presentation.cover?.leadCardId ?? normalized(verticals[0] ?? {}).cardId;
+      const ordered = [...verticals].sort((a, b) => Number(normalized(b).cardId === leadId) - Number(normalized(a).cardId === leadId));
+      const social = ordered.map((item, itemIndex) => `<div data-cover-role="${itemIndex === 0 ? "primary" : "alternative"}">${renderItem(item, "00", itemIndex)}</div>`).join("");
+      return `<div class="cover-board" data-cover-board><div><div class="cover-zone-head"><span>SOCIAL COVERS</span><strong>四种阅读视角</strong></div><div class="cover-verticals">${social}</div></div><aside class="cover-notion" data-cover-role="notion"><div class="cover-zone-head"><span>NOTION ARCHIVE</span><strong>横屏归档封面</strong></div>${notion ? renderItem(notion, "00", verticals.length) : ""}</aside></div>`;
+    };
+    const coverPlacement = presentation.cover?.placement ?? (mode === "publish" ? "after-chapters" : "before-chapters");
+    const coverGroups = groups.filter(([index]) => index === "00");
+    const narrativeGroups = groups.filter(([index]) => index !== "00");
+    const orderedGroups = coverPlacement === "after-chapters" ? [...narrativeGroups, ...coverGroups] : [...coverGroups, ...narrativeGroups];
+    document.querySelector("#gallery").innerHTML = orderedGroups.map(([index, title, desc, images]) => {
+      if (index === "00") return `<section data-section="${index}"><div class="section-head"><span class="section-index">${index}</span><h2>${title}</h2><p>${desc}</p></div>${renderCover(images)}</section>`;
+      const chapter = presentation.chapters?.[index] ?? {};
+      const layout = chapter.layout ?? "generic-split";
+      if (mode === "publish" && layout === "question-walkthrough") return `<section data-section="${index}" data-public-chapter><div class="section-head"><span class="section-index">${index}</span><h2>${title}</h2><p>${desc}</p></div><div class="chapter-layout ${layout}" data-layout="${layout}">${renderWalkthrough(chapter)}</div></section>`;
+      return `<section data-section="${index}" data-public-chapter><div class="section-head"><span class="section-index">${index}</span><h2>${title}</h2><p>${desc}</p></div><div class="chapter-layout ${layout}" data-layout="${layout}"><div class="evidence-grid">${images.map((item, itemIndex) => renderItem(item, index, itemIndex)).join("")}</div>${renderInterpretation(chapter)}</div></section>`;
+    }).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/create-ai-product-teardown/briefing-thesis.schema.json",
+  "title": "AI product teardown briefing thesis",
+  "type": "object",
+  "required": ["version", "status", "audience", "oneSentenceThesis", "overallEvaluation", "threeTakeaways", "mostLearnableDecision", "transferableMethods", "borrowNow", "referenceOnly", "rejectedDirections", "unresolvedQuestions"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["draft", "locked"] },
+    "audience": { "type": "string", "minLength": 1 },
+    "oneSentenceThesis": { "type": "string", "minLength": 1 },
+    "overallEvaluation": {
+      "type": "object",
+      "required": ["statement", "strength", "shortcoming"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "strength": { "$ref": "#/$defs/evidenceStatement" },
+        "shortcoming": { "$ref": "#/$defs/evidenceStatement" }
+      }
+    },
+    "threeTakeaways": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["role", "statement", "evidenceIds"],
+        "properties": {
+          "role": { "enum": ["core-advantage", "borrow-decision", "cognitive-upgrade"] },
+          "statement": { "type": "string", "minLength": 1 },
+          "evidenceIds": { "$ref": "#/$defs/evidenceIds" }
+        }
+      }
+    },
+    "mostLearnableDecision": { "$ref": "#/$defs/evidenceStatement" },
+    "transferableMethods": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/method" } },
+    "borrowNow": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/borrowNow" } },
+    "referenceOnly": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/referenceOnly" } },
+    "rejectedDirections": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "unresolvedQuestions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "evidenceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*-[A-Za-z0-9_-]+$" } },
+    "evidenceStatement": {
+      "type": "object",
+      "required": ["statement", "evidenceIds"],
+      "properties": { "statement": { "type": "string", "minLength": 1 }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" } }
+    },
+    "method": {
+      "type": "object",
+      "required": ["method", "reuseCondition", "evidenceIds"],
+      "properties": { "method": { "type": "string", "minLength": 1 }, "reuseCondition": { "type": "string", "minLength": 1 }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" } }
+    },
+    "borrowNow": {
+      "type": "object",
+      "required": ["move", "reason", "evidenceIds"],
+      "properties": { "move": { "type": "string", "minLength": 1 }, "reason": { "type": "string", "minLength": 1 }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" } }
+    },
+    "referenceOnly": {
+      "type": "object",
+      "required": ["idea", "boundary", "evidenceIds"],
+      "properties": { "idea": { "type": "string", "minLength": 1 }, "boundary": { "type": "string", "minLength": 1 }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" } }
+    }
+  }
+}

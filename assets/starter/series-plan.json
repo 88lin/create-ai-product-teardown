@@ -1,0 +1,309 @@
+{
+  "version": 5,
+  "templateMode": true,
+  "strict": true,
+  "galleryPresentation": {
+    "mode": "publish",
+    "cover": {
+      "layout": "decision-board",
+      "placement": "after-chapters",
+      "leadCardId": "cover-product-poster",
+      "alternativeCardIds": ["cover-product-manager", "cover-deep-dive", "cover-free-perspective"],
+      "notionCardId": "notion-cover",
+      "leadScale": { "min": 1.3, "max": 1.6 },
+      "maxBoardViewportRatio": 0.9
+    },
+    "chapters": {
+      "01": {
+        "layout": "intro-split",
+        "eyebrow": "PRODUCT OVERVIEW",
+        "headline": "用一句判断说明它是什么，以及为什么值得关注",
+        "summary": [
+          "用两段以内的公开文字说明服务对象、核心问题、输入、机制与结果。"
+        ],
+        "items": [
+          {
+            "cardIds": ["card-intro"],
+            "title": "产品定位",
+            "what": "界面和流程实际让用户完成什么。",
+            "why": "这项产品选择为什么成立。"
+          }
+        ],
+        "closing": "用一句产品判断结束，不重复卡片标题。"
+      },
+      "02": {
+        "layout": "highlight-split",
+        "eyebrow": "CORE HIGHLIGHTS",
+        "headline": "用真实界面解释产品为什么好用",
+        "summary": [],
+        "items": [
+          {
+            "cardIds": ["card-highlight"],
+            "title": "用户可感知的亮点",
+            "what": "这个亮点具体是什么。",
+            "why": "它为什么能降低成本、建立信任或改善体验。"
+          }
+        ],
+        "closing": "总结这些亮点共同构成的产品能力。"
+      },
+      "03": {
+        "layout": "method-split",
+        "eyebrow": "AI PRODUCT METHODS",
+        "headline": "把产品现象抽象成可迁移的方法",
+        "summary": [],
+        "items": [
+          {
+            "cardIds": ["card-method"],
+            "title": "可迁移机制",
+            "problem": "它解决了什么设计问题。",
+            "mechanism": "可以抽象出的机制是什么。",
+            "reuseCondition": "其他产品在什么条件下可以复用。"
+          }
+        ],
+        "closing": "给出一个由前述证据支持的系统模型。"
+      }
+    }
+  },
+  "sourceInventory": [
+    {
+      "id": "IMG-001",
+      "file": "source/original-screenshots/IMG-001.png",
+      "width": 1440,
+      "height": 900,
+      "surface": "desktop",
+      "captureDate": null,
+      "captureVersion": null,
+      "claimStatus": "unknown",
+      "privacyRisk": "low",
+      "annotationLayer": "none",
+      "decision": "clarify"
+    }
+  ],
+  "evidenceRegistry": [],
+  "cards": [
+    {
+      "id": "cover-product-poster",
+      "filename": "cover-a-product-poster.png",
+      "section": "封面候选",
+      "sequence": "A",
+      "claim": "用真实产品主视觉建立识别，并明确阅读收益",
+      "layout": "mobile-single",
+      "surface": "marketing",
+      "visualRole": "hero",
+      "focalElement": "recognizable product visual",
+      "evidenceDensity": "low",
+      "composition": "hero-device",
+      "rhythmRole": "anchor",
+      "deviceTreatment": "phone-shell",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "cover-product-manager",
+      "filename": "cover-b-ai-product-manager.png",
+      "section": "封面候选",
+      "sequence": "B",
+      "claim": "从 AI 产品经理视角解释用户价值、系统设计、关键取舍与控制权",
+      "layout": "mobile-single",
+      "surface": "marketing",
+      "visualRole": "synthesis",
+      "focalElement": "product decision headline",
+      "evidenceDensity": "low",
+      "composition": "editorial",
+      "rhythmRole": "contrast",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "cover-deep-dive",
+      "filename": "cover-c-ai-product-deep-dive.png",
+      "section": "封面候选",
+      "sequence": "C",
+      "claim": "沿证据链深入解释产品机制、关系与长期运行逻辑",
+      "layout": "mobile-pair-flow",
+      "surface": "marketing",
+      "visualRole": "method",
+      "focalElement": "mechanism chain",
+      "evidenceDensity": "medium",
+      "composition": "diagram",
+      "rhythmRole": "build",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "cover-free-perspective",
+      "filename": "cover-d-free-perspective.png",
+      "section": "封面候选",
+      "sequence": "D",
+      "claim": "从最独特的真实证据提出一个有编辑判断的自由视角",
+      "layout": "text-deep-dive",
+      "surface": "marketing",
+      "visualRole": "synthesis",
+      "focalElement": "evidence-led editorial judgment",
+      "evidenceDensity": "low",
+      "composition": "editorial",
+      "rhythmRole": "close",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "notion-cover",
+      "filename": "notion-cover.png",
+      "section": "封面候选",
+      "sequence": "N",
+      "claim": "用横幅主视觉为 Notion 归档提供产品识别和阅读承诺",
+      "layout": "notion-banner",
+      "surface": "marketing",
+      "visualRole": "hero",
+      "focalElement": "archive title and product recognition",
+      "evidenceDensity": "low",
+      "composition": "split",
+      "rhythmRole": "anchor",
+      "deviceTreatment": "macbook-shell",
+      "canvas": { "width": 1500, "height": 600 },
+      "channels": ["notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-intro",
+      "filename": "02-product-intro.png",
+      "section": "产品介绍",
+      "sequence": "01",
+      "claim": "用一句话说明产品输入、机制、动作与结果",
+      "layout": "mobile-single",
+      "surface": "mobile",
+      "visualRole": "evidence",
+      "focalElement": "product definition evidence",
+      "evidenceDensity": "medium",
+      "composition": "split",
+      "rhythmRole": "anchor",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-highlight",
+      "filename": "03-core-highlight.png",
+      "section": "核心亮点",
+      "sequence": "01",
+      "claim": "一个证据簇只表达一个用户可感知亮点",
+      "layout": "mobile-pair-flow",
+      "surface": "mobile",
+      "visualRole": "evidence",
+      "focalElement": "single user-visible highlight",
+      "evidenceDensity": "medium",
+      "composition": "overview-detail",
+      "rhythmRole": "build",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-method",
+      "filename": "04-ai-product-method.png",
+      "section": "AI 产品方法论",
+      "sequence": "01",
+      "claim": "从产品现象中抽象可迁移机制与边界",
+      "layout": "text-deep-dive",
+      "surface": "mixed",
+      "visualRole": "method",
+      "focalElement": "transferable mechanism",
+      "evidenceDensity": "medium",
+      "composition": "diagram",
+      "rhythmRole": "close",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-desktop-overview",
+      "filename": "05-desktop-overview.png",
+      "section": "桌面端证据",
+      "sequence": "01",
+      "claim": "完整桌面工作区用于证明整体结构与空间关系",
+      "layout": "desktop-overview",
+      "surface": "desktop",
+      "visualRole": "evidence",
+      "focalElement": "complete desktop workspace",
+      "evidenceDensity": "high",
+      "composition": "hero-device",
+      "rhythmRole": "anchor",
+      "deviceTreatment": "macbook-shell",
+      "canvas": { "width": 1440, "height": 1080 },
+      "channels": ["notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-desktop-overview-detail",
+      "filename": "06-desktop-overview-detail.png",
+      "section": "桌面端证据",
+      "sequence": "02",
+      "claim": "全貌负责定位，局部裁切负责可读证据",
+      "layout": "desktop-overview-detail",
+      "surface": "desktop",
+      "visualRole": "evidence",
+      "focalElement": "readable detail with overview context",
+      "evidenceDensity": "high",
+      "composition": "overview-detail",
+      "rhythmRole": "build",
+      "canvas": { "width": 1440, "height": 1080 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-long-sequence",
+      "filename": "07-desktop-long-sequence.png",
+      "section": "桌面端证据",
+      "sequence": "03",
+      "claim": "长页面按可读证据区域拆成连续段落",
+      "layout": "desktop-long-sequence",
+      "surface": "desktop",
+      "visualRole": "evidence",
+      "focalElement": "ordered evidence sequence",
+      "evidenceDensity": "high",
+      "composition": "sequence",
+      "rhythmRole": "build",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-cross-device",
+      "filename": "08-cross-device.png",
+      "section": "跨端体验",
+      "sequence": "01",
+      "claim": "仅在跨端连续性本身是亮点时组合桌面与手机",
+      "layout": "mixed-cross-device",
+      "surface": "mixed",
+      "visualRole": "evidence",
+      "focalElement": "cross-device handoff",
+      "evidenceDensity": "medium",
+      "composition": "split",
+      "rhythmRole": "contrast",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    },
+    {
+      "id": "card-text-deep-dive",
+      "filename": "09-text-deep-dive.png",
+      "section": "深度拆解",
+      "sequence": "01",
+      "claim": "长文字在卡片中保留机制、关键证据与迁移边界",
+      "layout": "text-deep-dive",
+      "surface": "mixed",
+      "visualRole": "method",
+      "focalElement": "mechanism and selected evidence",
+      "evidenceDensity": "medium",
+      "composition": "editorial",
+      "rhythmRole": "close",
+      "canvas": { "width": 1080, "height": 1440 },
+      "channels": ["social", "notion", "gallery"],
+      "sources": []
+    }
+  ]
+}

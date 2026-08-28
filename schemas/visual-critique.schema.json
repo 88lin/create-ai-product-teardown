@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/create-ai-product-teardown/visual-critique.schema.json",
+  "title": "Human visual critique",
+  "type": "object",
+  "required": ["version", "status", "mustFixCount", "cards", "gallery"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["draft", "approved"] },
+    "generatedAt": { "type": ["string", "null"] },
+    "mustFixCount": { "type": "integer", "minimum": 0 },
+    "geometryReport": { "type": ["string", "null"] },
+    "cards": { "type": "array", "items": { "$ref": "#/$defs/verdict" } },
+    "gallery": { "$ref": "#/$defs/verdict" }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["severity", "location", "problem", "consequence", "edit"],
+      "properties": {
+        "severity": { "enum": ["must-fix", "should-fix", "acceptable"] },
+        "location": { "type": "string", "minLength": 1 },
+        "problem": { "type": "string", "minLength": 1 },
+        "consequence": { "type": "string", "minLength": 1 },
+        "edit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["verdict", "findings"],
+      "properties": {
+        "id": { "type": "string" },
+        "verdict": { "enum": ["must-fix", "should-fix", "acceptable"] },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+      }
+    }
+  }
+}

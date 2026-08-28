@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/create-ai-product-teardown/screenshot-audit.schema.json",
+  "title": "Screenshot audit report",
+  "type": "object",
+  "required": ["version", "generatedAt", "input", "thresholds", "summary", "images", "duplicates", "verdict", "note"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "input": { "type": "string", "minLength": 1 },
+    "thresholds": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "required": ["imageCount", "mustFixCount", "reviewCount", "duplicatePairCount"],
+      "properties": {
+        "imageCount": { "type": "integer", "minimum": 0 },
+        "mustFixCount": { "type": "integer", "minimum": 0 },
+        "reviewCount": { "type": "integer", "minimum": 0 },
+        "duplicatePairCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "images": { "type": "array" },
+    "duplicates": { "type": "array" },
+    "verdict": { "enum": ["pass", "review", "must-fix"] },
+    "note": { "type": "string", "minLength": 1 }
+  }
+}

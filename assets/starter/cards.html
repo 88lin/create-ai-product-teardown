@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Product Teardown Cards</title>
+  <style>
+    :root {
+      --accent: #27c978;
+      --accent-deep: #168d51;
+      --paper: #fffefb;
+      --paper-soft: #f7f5ef;
+      --ink: #191d1a;
+      --muted: #737b76;
+      --line: rgba(25, 29, 26, .11);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #d9d9d5; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    body { display: grid; justify-content: center; gap: 64px; padding: 0 0 64px; }
+    .card {
+      position: relative;
+      width: 1080px;
+      height: 1440px;
+      overflow: hidden;
+      background: radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 24%), linear-gradient(180deg, var(--paper), var(--paper-soft));
+    }
+    .card::after { content: ""; position: absolute; inset: 24px; border: 1px solid var(--line); border-radius: 30px; pointer-events: none; }
+    .topbar { position: absolute; top: 48px; left: 64px; right: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 30px; font-weight: 850; letter-spacing: -.8px; }
+    .series { display: flex; align-items: center; gap: 12px; padding: 6px 7px 6px 20px; border-radius: 999px; color: #fff; background: var(--ink); font-size: 24px; font-weight: 820; }
+    .series strong { min-width: 50px; height: 50px; padding: 0 10px; display: grid; place-items: center; border-radius: 999px; background: var(--accent); font-size: 19px; }
+    .head { position: absolute; top: 150px; left: 72px; right: 72px; }
+    .kicker { display: inline-flex; margin-bottom: 16px; padding: 8px 15px; border-left: 4px solid var(--accent); border-radius: 7px; color: var(--accent-deep); background: color-mix(in srgb, var(--accent) 10%, white); font-size: 23px; font-weight: 800; }
+    h1 { max-width: 900px; margin: 0; font-family: "Songti SC", serif; font-size: 66px; line-height: 1.12; letter-spacing: -2.6px; }
+    .head p { max-width: 850px; margin: 18px 0 0; color: var(--muted); font-size: 28px; line-height: 1.45; }
+    .evidence { position: absolute; top: 440px; left: 72px; right: 72px; height: 760px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,.82); box-shadow: 0 20px 45px rgba(26, 42, 32, .08); }
+    .placeholder { width: 76%; min-height: 420px; display: grid; place-items: center; padding: 50px; border: 2px dashed color-mix(in srgb, var(--accent) 40%, white); border-radius: 24px; color: var(--muted); background: color-mix(in srgb, var(--accent) 5%, white); font-size: 26px; text-align: center; line-height: 1.5; }
+    .insight { position: absolute; left: 72px; right: 72px; bottom: 92px; min-height: 110px; display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 22px; padding: 22px 28px; border: 1px solid color-mix(in srgb, var(--accent) 22%, white); border-radius: 20px; background: color-mix(in srgb, var(--accent) 9%, white); }
+    .insight b { color: var(--accent-deep); font-size: 16px; letter-spacing: 1px; }
+    .insight span { font-family: "Songti SC", serif; font-size: 27px; line-height: 1.4; font-weight: 800; }
+    .page { position: absolute; right: 64px; bottom: 50px; color: #9ba29e; font-size: 14px; letter-spacing: 2px; }
+    .cover .head { top: 170px; }
+    .cover h1 { max-width: 700px; font-size: 82px; }
+    .cover .evidence { top: 500px; height: 650px; }
+    .cover-pm h1, .cover-deep h1, .cover-free h1 { max-width: 920px; }
+    .pm-stage { width: 100%; height: 100%; display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 36px; padding: 48px; }
+    .pm-mark { font-family: Georgia, serif; font-size: 190px; line-height: .7; color: color-mix(in srgb, var(--accent) 78%, white); text-align: center; }
+    .shot-box { min-height: 470px; display: grid; place-items: center; padding: 38px; border: 1px solid var(--line); border-radius: 24px; color: var(--muted); background: white; font-size: 25px; text-align: center; }
+    .cover-deep .evidence { padding: 48px; grid-template-columns: 1fr 330px; gap: 34px; }
+    .deep-list { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .deep-list span { min-height: 104px; display: flex; align-items: center; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: white; font-size: 24px; font-weight: 760; }
+    .deep-list b { margin-right: 13px; color: var(--accent-deep); font-size: 18px; }
+    .cover-free .evidence { padding: 48px; align-content: center; gap: 54px; }
+    .mechanism-flow { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .mechanism-flow span { position: relative; min-height: 120px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 28%, white); border-radius: 20px; color: var(--accent-deep); background: color-mix(in srgb, var(--accent) 8%, white); font-size: 22px; font-weight: 820; }
+    .mechanism-flow span:not(:last-child)::after { content: "→"; position: absolute; right: -20px; z-index: 2; color: var(--muted); }
+    .card.wide { width: 1440px; height: 1080px; }
+    .card.banner { width: 1500px; height: 600px; color: #f6f3ea; background: radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 32%), #191d1a; }
+    .wide .topbar { top: 40px; }
+    .wide .head { top: 118px; }
+    .wide h1 { max-width: 1240px; font-size: 56px; }
+    .wide .head p { max-width: 1160px; font-size: 25px; }
+    .wide .evidence { top: 330px; left: 64px; right: 64px; height: 630px; }
+    .wide .page { bottom: 24px; }
+    .desktop-window { width: 92%; height: 88%; display: grid; grid-template-rows: 48px 1fr; overflow: hidden; border: 2px solid #252a27; border-radius: 24px; background: white; box-shadow: 0 24px 48px rgba(20, 28, 23, .13); }
+    .window-chrome { display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid var(--line); background: #f2f2ef; }
+    .window-chrome i { width: 12px; height: 12px; border-radius: 50%; background: #c8ccc9; }
+    .window-body, .media-slot { display: grid; place-items: center; padding: 30px; color: var(--muted); background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--accent) 5%, white)); font-size: 24px; line-height: 1.45; text-align: center; }
+    .overview-detail { width: 100%; height: 100%; display: grid; grid-template-columns: 1.65fr .85fr; gap: 22px; padding: 28px; }
+    .overview-detail .desktop-window { width: 100%; height: 100%; }
+    .detail-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+    .detail-stack .media-slot { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .detail-stack b { display: block; margin-bottom: 8px; color: var(--accent-deep); font-size: 16px; letter-spacing: 1px; }
+    .sequence-stage { width: 100%; height: 100%; display: grid; grid-template-rows: repeat(3, 1fr); gap: 18px; padding: 28px; }
+    .sequence-step { display: grid; grid-template-columns: 72px 1fr; align-items: stretch; gap: 18px; }
+    .sequence-step strong { display: grid; place-items: center; border-radius: 18px; color: white; background: var(--accent); font-size: 20px; }
+    .sequence-step .media-slot { border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .cross-device { width: 100%; height: 100%; display: grid; grid-template-columns: 1.35fr .65fr; align-items: end; gap: 36px; padding: 36px; }
+    .cross-device .desktop-window { width: 100%; height: 76%; align-self: center; }
+    .phone-shell { height: 94%; display: grid; grid-template-rows: 44px 1fr; overflow: hidden; border: 7px solid #222825; border-radius: 48px; background: white; box-shadow: 0 24px 48px rgba(20, 28, 23, .16); }
+    .phone-shell::before { content: ""; width: 112px; height: 24px; align-self: center; justify-self: center; border-radius: 999px; background: #202421; }
+    .phone-shell .media-slot { padding: 22px; font-size: 20px; }
+    .deep-stage { width: 100%; height: 100%; display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; padding: 30px; }
+    .deep-copy { display: grid; align-content: center; gap: 18px; }
+    .deep-copy div { padding: 20px 22px; border-left: 4px solid var(--accent); border-radius: 0 16px 16px 0; background: color-mix(in srgb, var(--accent) 7%, white); }
+    .deep-copy b { display: block; margin-bottom: 7px; color: var(--accent-deep); font-size: 18px; }
+    .deep-copy span { font-size: 22px; line-height: 1.45; }
+    .deep-stage .media-slot { border: 1px solid var(--line); border-radius: 22px; background: white; }
+    .notion-banner .topbar { top: 38px; left: 54px; right: 54px; }
+    .notion-banner .brand { font-size: 22px; }
+    .notion-banner .series { font-size: 17px; }
+    .notion-banner .series strong { min-width: 40px; height: 40px; font-size: 14px; }
+    .notion-banner .head { top: 128px; left: 72px; right: 770px; }
+    .notion-banner h1 { max-width: 650px; font-size: 62px; }
+    .notion-banner .head p { max-width: 620px; color: rgba(255,255,255,.66); font-size: 23px; }
+    .notion-banner .evidence { top: 100px; left: 790px; right: 62px; height: 410px; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.08); box-shadow: none; }
+    .notion-banner .placeholder { min-height: 270px; color: rgba(255,255,255,.72); background: rgba(255,255,255,.05); }
+    .notion-banner .page { right: auto; left: 72px; bottom: 45px; color: color-mix(in srgb, var(--accent) 72%, white); }
+  </style>
+</head>
+<body>
+  <article class="card cover" id="cover-product-poster" data-export-card data-filename="cover-a-product-poster.png" data-layout="mobile-single" data-surface="marketing" data-group-index="00" data-group-title="封面候选" data-group-desc="4 张竖屏封面 · 1 张 Notion 横屏封面" data-label="竖屏 · 1 · 高级产品海报" data-visual-role="hero" data-focal-element="recognizable product visual" data-evidence-density="low" data-composition="hero-device" data-rhythm-role="anchor">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">封面<strong>00</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">AI 产品拆解</div><h1>产品关键词 + 明确阅读收益</h1><p>用真实主视觉建立产品识别与高级感。</p></header>
+    <div class="evidence" data-check-bounds><div class="placeholder">替换为真实产品主视觉或可识别界面。<br />不要用生成 UI 作为产品证据。</div></div>
+    <div class="page">AI PRODUCT TEARDOWN</div>
+  </article>
+
+  <article class="card cover cover-pm" id="cover-product-manager" data-export-card data-filename="cover-b-ai-product-manager.png" data-layout="mobile-single" data-surface="marketing" data-group-index="00" data-group-title="封面候选" data-group-desc="4 张竖屏封面 · 1 张 Notion 横屏封面" data-label="竖屏 · 2 · AI 产品经理视角拆解" data-visual-role="synthesis" data-focal-element="product decision headline" data-evidence-density="low" data-composition="editorial" data-rhythm-role="contrast">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">封面<strong>PM</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">AI 产品经理视角</div><h1>拆开【产品名】的产品决策与系统设计</h1><p>聚焦用户价值、机制入口、关键取舍与控制权。</p></header>
+    <div class="evidence" data-check-bounds><div class="pm-stage"><div class="pm-mark">PM</div><div class="shot-box">放置最能证明产品决策的真实界面</div></div></div>
+    <div class="page">AI PRODUCT TEARDOWN</div>
+  </article>
+
+  <article class="card cover cover-deep" id="cover-deep-dive" data-export-card data-filename="cover-c-ai-product-deep-dive.png" data-layout="mobile-pair-flow" data-surface="marketing" data-group-index="00" data-group-title="封面候选" data-group-desc="4 张竖屏封面 · 1 张 Notion 横屏封面" data-label="竖屏 · 3 · AI 产品深度拆解" data-visual-role="method" data-focal-element="mechanism chain" data-evidence-density="medium" data-composition="diagram" data-rhythm-role="build">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">封面<strong>DEEP</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">AI 产品深度拆解</div><h1>【核心机制】如何形成长期产品价值？</h1><p>沿证据链解释机制、关系与长期运行逻辑。</p></header>
+    <div class="evidence" data-check-bounds><div class="deep-list"><span><b>01</b>用户输入</span><span><b>02</b>系统状态</span><span><b>03</b>关键动作</span><span><b>04</b>结果回流</span></div><div class="shot-box">真实产品主视觉</div></div>
+    <div class="page">AI PRODUCT TEARDOWN</div>
+  </article>
+
+  <article class="card cover cover-free" id="cover-free-perspective" data-export-card data-filename="cover-d-free-perspective.png" data-layout="text-deep-dive" data-surface="marketing" data-group-index="00" data-group-title="封面候选" data-group-desc="4 张竖屏封面 · 1 张 Notion 横屏封面" data-label="竖屏 · 4 · 自由视角" data-visual-role="synthesis" data-focal-element="evidence-led editorial judgment" data-evidence-density="low" data-composition="editorial" data-rhythm-role="close">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">封面<strong>∞</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">编辑视角</div><h1>从最独特的产品证据，自由提出一个判断</h1><p>角度可以大胆，但必须由真实截图和正文展开支撑。</p></header>
+    <div class="evidence" data-check-bounds><div class="mechanism-flow"><span>EVIDENCE</span><span>MECHANISM</span><span>JUDGMENT</span><span>TRANSFER</span></div><div class="shot-box">放置支撑自由视角的真实产品界面</div></div>
+    <div class="page">AI PRODUCT TEARDOWN</div>
+  </article>
+
+  <article class="card" id="card-intro" data-export-card data-filename="02-product-intro.png" data-layout="mobile-single" data-surface="mobile" data-group-index="01" data-group-title="产品介绍" data-group-desc="先回答它是什么，以及为什么值得关注" data-label="01 · 它是什么" data-visual-role="evidence" data-focal-element="product definition evidence" data-evidence-density="medium" data-composition="split" data-rhythm-role="anchor">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">产品介绍<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">它是什么</div><h1>用一句话定义产品，不堆功能</h1><p>说明输入、核心机制、关键动作和用户获得的结果。</p></header>
+    <div class="evidence" data-check-bounds><div class="placeholder">替换为入口、产品档案或核心工作流截图。<br />截图请添加 data-source-shot。</div></div>
+    <div class="insight" data-check-bounds><b>CORE PROBLEM</b><span>记录产品真正解决的问题，而不是宣传口号。</span></div>
+    <div class="page">SERIES · 01</div>
+  </article>
+
+  <article class="card" id="card-highlight" data-export-card data-filename="03-core-highlight.png" data-layout="mobile-pair-flow" data-surface="mobile" data-group-index="02" data-group-title="核心亮点" data-group-desc="用真实界面解释产品为什么好用" data-label="01 · 核心体验" data-visual-role="evidence" data-focal-element="single user-visible highlight" data-evidence-density="medium" data-composition="overview-detail" data-rhythm-role="build">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">核心亮点<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">用户可感知体验</div><h1>一张图只证明一个亮点</h1><p>截图关系必须真实：同一功能、确认路径、前后状态或明确对比。</p></header>
+    <div class="evidence" data-check-bounds><div class="placeholder">放置一张主证据图，或一组关系明确的截图。<br />不要按上传顺序自动拼接。</div></div>
+    <div class="insight" data-check-bounds><b>WHY IT WORKS</b><span>解释为什么好用，不重复描述界面。</span></div>
+    <div class="page">SERIES · 02</div>
+  </article>
+
+  <article class="card" id="card-method" data-export-card data-filename="04-ai-product-method.png" data-layout="text-deep-dive" data-surface="mixed" data-group-index="03" data-group-title="AI 产品方法论" data-group-desc="从产品现象抽象可迁移机制" data-label="01 · 设计方法" data-visual-role="method" data-focal-element="transferable mechanism" data-evidence-density="medium" data-composition="diagram" data-rhythm-role="close">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">AI 产品方法论<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">可迁移机制</div><h1>从产品现象抽象设计方法</h1><p>回答机制是什么、为什么成立、迁移时有哪些边界。</p></header>
+    <div class="evidence" data-check-bounds><div class="placeholder">用结构图和真实证据解释机制。<br />重要长文本应留在 Markdown 或拆成深度卡。</div></div>
+    <div class="insight" data-check-bounds><b>TRANSFER</b><span>写出其他 AI 产品可以带走的设计判断。</span></div>
+    <div class="page">SERIES · 03</div>
+  </article>
+
+  <article class="card wide" id="card-desktop-overview" data-export-card data-filename="05-desktop-overview.png" data-layout="desktop-overview" data-surface="desktop" data-group-index="04" data-group-title="桌面端证据" data-group-desc="横向保留工作区结构与空间关系" data-label="01 · 桌面全貌" data-visual-role="evidence" data-focal-element="complete desktop workspace" data-evidence-density="high" data-composition="hero-device" data-rhythm-role="anchor">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">桌面端证据<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">整体结构</div><h1>当空间关系就是证据，保留完整桌面工作区</h1><p>横向界面承担结构说明；不要把 Mac 截图塞进手机框。</p></header>
+    <div class="evidence" data-check-bounds><div class="desktop-window"><div class="window-chrome"><i></i><i></i><i></i></div><div class="window-body">替换为完整 Mac / Web 截图<br />使用 contain 保持原始比例</div></div></div>
+    <div class="page">DESKTOP · 01</div>
+  </article>
+
+  <article class="card wide" id="card-desktop-overview-detail" data-export-card data-filename="06-desktop-overview-detail.png" data-layout="desktop-overview-detail" data-surface="desktop" data-group-index="04" data-group-title="桌面端证据" data-group-desc="全貌负责定位，局部负责可读" data-label="02 · 全貌与细节" data-visual-role="evidence" data-focal-element="readable detail with overview context" data-evidence-density="high" data-composition="overview-detail" data-rhythm-role="build">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">桌面端证据<strong>02</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">全貌 + 局部</div><h1>同一张桌面原图，拆成方向感与可读证据</h1><p>右侧局部必须记录回原图的裁切坐标。</p></header>
+    <div class="evidence" data-check-bounds><div class="overview-detail"><div class="desktop-window"><div class="window-chrome"><i></i><i></i><i></i></div><div class="window-body">OVERVIEW<br />完整界面定位</div></div><div class="detail-stack"><div class="media-slot"><span><b>DETAIL 01</b>关键控件或状态</span></div><div class="media-slot"><span><b>DETAIL 02</b>结果或解释文字</span></div></div></div></div>
+    <div class="page">DESKTOP · 02</div>
+  </article>
+
+  <article class="card" id="card-long-sequence" data-export-card data-filename="07-desktop-long-sequence.png" data-layout="desktop-long-sequence" data-surface="desktop" data-group-index="04" data-group-title="桌面端证据" data-group-desc="长页面按证据区域拆分，不压成细条" data-label="03 · 长页面分段" data-visual-role="evidence" data-focal-element="ordered evidence sequence" data-evidence-density="high" data-composition="sequence" data-rhythm-role="build">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">桌面端证据<strong>03</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">长截图</div><h1>一张长页面，按真正的阅读顺序拆开</h1><p>每一段都要能独立证明当前卡片的判断。</p></header>
+    <div class="evidence" data-check-bounds><div class="sequence-stage"><div class="sequence-step"><strong>01</strong><div class="media-slot">页面入口 / 第一证据区域</div></div><div class="sequence-step"><strong>02</strong><div class="media-slot">核心功能 / 第二证据区域</div></div><div class="sequence-step"><strong>03</strong><div class="media-slot">结果反馈 / 第三证据区域</div></div></div></div>
+    <div class="insight" data-check-bounds><b>READABILITY</b><span>完整原图留在 Notion，社交卡只展示可读证据。</span></div>
+    <div class="page">DESKTOP · 03</div>
+  </article>
+
+  <article class="card" id="card-cross-device" data-export-card data-filename="08-cross-device.png" data-layout="mixed-cross-device" data-surface="mixed" data-group-index="05" data-group-title="跨端体验" data-group-desc="只有跨端连续性是判断时才合并" data-label="01 · 跨端连续性" data-visual-role="evidence" data-focal-element="cross-device handoff" data-evidence-density="medium" data-composition="split" data-rhythm-role="contrast">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">跨端体验<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">同一任务，不同终端</div><h1>把桌面端与手机端放在一起，必须有明确理由</h1><p>展示接力、同步或一致性，而不是为了画面丰富。</p></header>
+    <div class="evidence" data-check-bounds><div class="cross-device"><div class="desktop-window"><div class="window-chrome"><i></i><i></i><i></i></div><div class="window-body">桌面端：创建或管理</div></div><div class="phone-shell"><div class="media-slot">手机端：继续或接收</div></div></div></div>
+    <div class="insight" data-check-bounds><b>RELATION</b><span>卡片只表达已经确认的跨端关系。</span></div>
+    <div class="page">MIXED · 01</div>
+  </article>
+
+  <article class="card" id="card-text-deep-dive" data-export-card data-filename="09-text-deep-dive.png" data-layout="text-deep-dive" data-surface="mixed" data-group-index="06" data-group-title="深度拆解" data-group-desc="长文字转化为机制与精选证据" data-label="01 · 机制深挖" data-visual-role="method" data-focal-element="mechanism and selected evidence" data-evidence-density="medium" data-composition="editorial" data-rhythm-role="close">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">深度拆解<strong>01</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">重要长文字</div><h1>不是把全文搬上卡片，而是留下关键机制</h1><p>完整推理保存在 Markdown；卡片保留结论、结构和可读证据。</p></header>
+    <div class="evidence" data-check-bounds><div class="deep-stage"><div class="deep-copy"><div><b>MECHANISM</b><span>一句话说清内部逻辑或交互机制。</span></div><div><b>WHY IT WORKS</b><span>解释它为何降低门槛、建立信任或形成复用。</span></div><div><b>BOUNDARY</b><span>说明迁移到其他产品时不能忽略的前提。</span></div></div><div class="media-slot">放置一段可读的原始证据<br />不要展示整页缩小文字</div></div></div>
+    <div class="insight" data-check-bounds><b>TRANSFER</b><span>从具体功能，沉淀为可复用的产品判断。</span></div>
+    <div class="page">DEEP DIVE · 01</div>
+  </article>
+
+  <article class="card banner notion-banner" id="notion-cover" data-export-card data-filename="notion-cover.png" data-layout="notion-banner" data-surface="marketing" data-group-index="00" data-group-title="封面候选" data-group-desc="4 张竖屏封面 · 1 张 Notion 横屏封面" data-label="横屏 · Notion 封面" data-visual-role="hero" data-focal-element="archive title and product recognition" data-evidence-density="low" data-composition="split" data-rhythm-role="anchor">
+    <div class="topbar"><div class="brand">PRODUCT</div><div class="series">横屏封面<strong>N</strong></div></div>
+    <header class="head" data-check-bounds><div class="kicker">AI PRODUCT TEARDOWN</div><h1>产品名 + 拆解主判断</h1><p>作为 Notion 归档入口，强调产品识别和阅读承诺。</p></header>
+    <div class="evidence" data-check-bounds><div class="placeholder">替换为可识别的真实产品主视觉</div></div>
+    <div class="page">NOTION · HORIZONTAL COVER</div>
+  </article>
+</body>
+</html>

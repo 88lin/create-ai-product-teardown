@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/create-ai-product-teardown/claim-evidence-report.schema.json",
+  "title": "Claim evidence coverage report",
+  "type": "object",
+  "required": ["version", "generatedAt", "summary", "claims", "evidenceReuse", "verdict"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "required": ["claimCount", "withEvidence", "claimCoverage", "fullyRegistered", "registeredCoverage", "visualClaimCount", "visualSupported", "visualCoverage", "evidenceItemCount", "mustFixCount", "reviewCount"],
+      "properties": {
+        "claimCount": { "type": "integer", "minimum": 0 },
+        "withEvidence": { "type": "integer", "minimum": 0 },
+        "claimCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fullyRegistered": { "type": "integer", "minimum": 0 },
+        "registeredCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "visualClaimCount": { "type": "integer", "minimum": 0 },
+        "visualSupported": { "type": "integer", "minimum": 0 },
+        "visualCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evidenceItemCount": { "type": "integer", "minimum": 0 },
+        "mustFixCount": { "type": "integer", "minimum": 0 },
+        "reviewCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "claims": { "type": "array" },
+    "evidenceReuse": { "type": "array" },
+    "verdict": { "enum": ["pass", "review", "must-fix"] }
+  }
+}
